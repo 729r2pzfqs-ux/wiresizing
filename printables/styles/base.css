@@ -1,0 +1,33 @@
+/* Shared print styles for WireSizing printables.
+   Palette follows wiresizing.com (Tailwind blue-600 brand, gray neutrals). */
+:root {
+  --brand: #2563eb;      /* blue-600, site theme-color */
+  --brand-dark: #1e40af; /* blue-800 */
+  --brand-soft: #eff6ff; /* blue-50 */
+  --brand-line: #bfdbfe; /* blue-200 */
+  --ink: #111827;        /* gray-900 */
+  --ink-2: #374151;      /* gray-700 */
+  --muted: #6b7280;      /* gray-500 */
+  --line: #e5e7eb;       /* gray-200 */
+  --paper: #ffffff;
+  --panel: #f8fafc;      /* slate-50, site body bg */
+  --cu: #c2410c;         /* copper accent (orange-700) */
+  --cu-soft: #ffedd5;
+  --al: #64748b;         /* aluminum accent (slate-500) */
+  --ok: #16a34a; --ok-soft: #dcfce7;
+  --ok2: #0d9488; --ok2-soft: #ccfbf1;
+  --warn: #d97706; --warn-soft: #fef3c7;
+  --bad: #dc2626; --bad-soft: #fee2e2;
+  --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { color: var(--ink); font-family: var(--sans); background: var(--paper);
+       -weasy-hyphens: none; }
+body { margin: 0; }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.brand-mark { font-weight: 700; letter-spacing: -0.02em; }
+.brand-mark span { color: var(--brand); }
+.qr svg { display: block; width: 100%; height: auto; }
+.muted { color: var(--muted); }

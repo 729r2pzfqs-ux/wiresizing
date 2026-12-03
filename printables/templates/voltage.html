@@ -1,0 +1,61 @@
+{% extends "_base.html" %}
+{% block title %}Voltage Drop Chart{% endblock %}
+{% block description %}Pre-calculated voltage drop for copper conductors, 14 AWG to 4/0, by one-way distance and load current.{% endblock %}
+{% block body %}
+<header class="head">
+  <div>
+    <div class="eyebrow brand-mark">Wire<span>Sizing</span> &middot; Workshop Chart</div>
+    <h1>Voltage Drop, Pre-Calculated</h1>
+  </div>
+  <p class="lede">Volts lost on a copper circuit, by wire size, load and <b>one-way</b> distance. Single-phase, both conductors counted. Find your wire, read across to your run length.</p>
+</header>
+
+<main class="panels">
+  {% for p in panels %}
+  <div class="panel">
+    <div class="p-head">
+      <span class="p-r num">{{ '%.3g' % p.g.r_cu }} &Omega;/1000&nbsp;ft &middot; max {{ p.limit | f }} A</span>
+      <span class="p-g num">{{ p.g.g }}<small> AWG Cu</small></span>
+    </div>
+    <table class="vd">
+      <thead><tr><th class="c">A \ ft</th>{% for d in distances %}<th class="num">{{ d }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for r in p.rows %}
+        <tr>
+          <th class="num">{{ r.amps }}</th>
+          {% for c in r.cells %}<td class="num {{ c.band }}">{{ '%.1f' % c.v if c.v < 100 else '%.0f' % c.v }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+
+  <div class="panel legend">
+    <div class="p-title">Cell color = how big the drop is</div>
+    <div class="lg"><i class="ok"></i><span><b class="num">&le; 3.6 V</b> under 3% even on 120 V</span></div>
+    <div class="lg"><i class="ok240"></i><span><b class="num">3.6–7.2 V</b> under 3% on 240 V only</span></div>
+    <div class="lg"><i class="warn"></i><span><b class="num">7.2–12 V</b> 3–5% on 240 V; too much for 120 V</span></div>
+    <div class="lg"><i class="bad"></i><span><b class="num">&gt; 12 V</b> over 5% on 240 V &mdash; go up a size</span></div>
+    <p class="small">The NEC recommends (informational notes) &le;3% on a branch circuit and &le;5% feeder + branch combined.</p>
+  </div>
+
+  <div class="panel howto">
+    <div class="p-title">Using the chart</div>
+    <p><b>Percent drop</b> = volts &divide; circuit voltage &times; 100.</p>
+    <p><b>Between columns?</b> Drop is linear: 175&nbsp;ft = the 150 value + the 25 value. Same for load.</p>
+    <p><b>Three-phase:</b> multiply by 0.866. <b>Aluminum:</b> multiply by 1.64.</p>
+    <p class="small">Formula: V = 2 &times; L &times; I &times; R &divide; 1000, with R from stranded copper at 75&nbsp;°C (dc). AC reactance on large wire adds a little more.</p>
+  </div>
+
+  <div class="panel qrpanel">
+    <div class="qr">{{ qr | safe }}</div>
+    <div>
+      <div class="url brand-mark">wiresizing.com<br><span>/voltage-drop-formula</span></div>
+      <p>Scan for the calculator: any length, voltage or material.</p>
+      <p class="small">Max load = 14–10 AWG breaker limit, else 75&nbsp;°C Cu ampacity. Reference only; verify locally. {{ built }}.</p>
+      <p class="small">NEC&reg; is a registered trademark of the NFPA. Not affiliated.</p>
+    </div>
+  </div>
+</main>
+{% endblock %}

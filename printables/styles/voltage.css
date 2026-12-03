@@ -1,0 +1,47 @@
+/* 11 x 17 in tabloid, landscape */
+@page { size: 17in 11in; margin: 0.45in 0.5in; bleed: 0.125in; }
+
+html { font-size: 10pt; line-height: 1.3; }
+
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5in;
+        border-bottom: 3pt solid var(--brand); padding-bottom: 8pt; margin-bottom: 0.18in; }
+.eyebrow { font-size: 11pt; color: var(--ink-2); }
+h1 { margin: 0; white-space: nowrap; font-size: 40pt; letter-spacing: -0.03em; line-height: 1; }
+.lede { margin: 0; max-width: 7.6in; font-size: 11.5pt; color: var(--ink-2); }
+
+.panels { display: flex; flex-wrap: wrap; gap: 0.16in; }
+.panel { width: 3.88in; height: 2.05in; border: 1pt solid var(--line); border-radius: 7pt;
+         padding: 6pt 7pt; background: #fff; overflow: hidden; }
+
+.p-head { display: block; overflow: hidden;
+          border-bottom: 1.5pt solid var(--ink); padding-bottom: 3pt; margin-bottom: 3pt; }
+.p-g { font-size: 18pt; font-weight: 700; letter-spacing: -0.02em; }
+.p-g small { font-family: var(--sans); font-size: 8pt; color: var(--cu); font-weight: 700; }
+.p-r { float: right; font-size: 7pt; color: var(--muted); margin-top: 8pt; }
+
+.vd { width: 100%; border-collapse: separate; border-spacing: 1.2pt; table-layout: fixed; }
+.vd th, .vd td { text-align: center; padding: 0; }
+.vd thead th { font-size: 7.5pt; color: var(--muted); font-weight: 600; height: 0.2in; }
+.vd thead th.c { font-family: var(--sans); font-size: 6.5pt; width: 0.42in; text-align: left; }
+.vd tbody th { font-size: 9pt; font-weight: 700; text-align: left; color: var(--brand-dark); }
+.vd tbody th::after { content: ' A'; font-family: var(--sans); font-size: 6.5pt; color: var(--muted); }
+.vd td { font-size: 8.4pt; font-weight: 600; height: 0.255in; border-radius: 2.5pt; }
+.vd td.ok, .lg i.ok { background: var(--ok-soft); color: #166534; }
+.vd td.ok240, .lg i.ok240 { background: var(--ok2-soft); color: #115e59; }
+.vd td.warn, .lg i.warn { background: var(--warn-soft); color: #92400e; }
+.vd td.bad, .lg i.bad { background: var(--bad-soft); color: #991b1b; }
+
+.p-title { font-weight: 700; font-size: 11pt; border-bottom: 1.5pt solid var(--ink);
+           padding-bottom: 3pt; margin-bottom: 5pt; }
+.legend .lg { display: flex; align-items: center; margin: 4pt 0; font-size: 8.6pt; }
+.lg i { width: 0.34in; height: 0.2in; border-radius: 3pt; margin-right: 6pt; flex: none; }
+.lg b { margin-right: 4pt; }
+.howto p { margin: 0 0 4pt; font-size: 8.6pt; }
+.small { font-size: 7.2pt; color: var(--muted); margin: 5pt 0 0; }
+
+.qrpanel { display: flex; gap: 9pt; align-items: center; background: var(--brand-soft);
+           border-color: var(--brand-line); }
+.qrpanel .qr { width: 1.2in; flex: none; }
+.qrpanel .url { font-size: 10.5pt; line-height: 1.2; margin-bottom: 4pt; white-space: nowrap; }
+.qrpanel p { margin: 0 0 3pt; font-size: 8.2pt; }
+.qrpanel .small { margin: 3pt 0 0; }

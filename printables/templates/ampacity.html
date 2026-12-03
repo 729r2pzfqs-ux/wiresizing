@@ -1,0 +1,128 @@
+{% extends "_base.html" %}
+{% block title %}Wire Gauge &amp; Ampacity Wall Chart{% endblock %}
+{% block description %}Copper and aluminum ampacity by insulation temperature rating, 14 AWG to 4/0, with ambient temperature and bundling corrections.{% endblock %}
+{% block body %}
+<header class="hero">
+  <div class="hero-text">
+    <div class="eyebrow brand-mark">Wire<span>Sizing</span> &middot; Workshop Chart</div>
+    <h1>Wire Gauge &amp; Ampacity</h1>
+    <p class="lede">How much current each conductor can carry, 14&nbsp;AWG to 4/0, by conductor material and insulation temperature rating.</p>
+  </div>
+  <div class="hero-key">
+    <div class="key-title">Bar key &middot; column by temperature rating</div>
+    <div class="key-row"><i class="sw cu60"></i>Copper, 60&nbsp;°C <em>TW, UF &middot; NM-B cable is sized here</em></div>
+    <div class="key-row"><i class="sw cu75"></i>Copper, 75&nbsp;°C <em>THW, THWN, XHHW, USE</em></div>
+    <div class="key-row"><i class="sw cu90"></i>Copper, 90&nbsp;°C <em>THHN, THWN-2, XHHW-2, USE-2</em></div>
+    <div class="key-row"><i class="sw al75"></i>Aluminum, 75&nbsp;°C <em>THW, THWN, XHHW, USE</em></div>
+    <div class="key-foot">NM-B conductors carry 90&nbsp;°C insulation but are limited to the 60&nbsp;°C column.</div>
+  </div>
+</header>
+
+<section class="gauges">
+  <div class="sec-head">
+    <h2><b>1</b> Conductor size and ampacity</h2>
+    <p>Not more than three current-carrying conductors together, 30&nbsp;°C / 86&nbsp;°F ambient. Circles show the bare solid conductor at actual size.</p>
+  </div>
+
+  <div class="g-row g-axis">
+    <div class="g-size"></div><div class="g-spec"></div>
+    <div class="g-bars axis">
+      {% for t in ticks %}<span class="tick num" style="left: {{ t | pct(max_amp) }}">{{ t }}</span>{% endfor %}
+      <span class="axis-unit">amperes</span>
+    </div>
+    <div class="g-cap cap-head">Max breaker</div>
+  </div>
+
+  {% for g in gauges %}
+  <div class="g-row{% if loop.index is even %} alt{% endif %}">
+    <div class="g-size">
+      <div class="dot-wrap"><div class="dot" style="width: {{ '%.4f' % g.d_in }}in; height: {{ '%.4f' % g.d_in }}in"></div></div>
+    </div>
+    <div class="g-spec">
+      <div class="g-name num">{{ g.g }}<small>AWG</small></div>
+      <div class="g-dims num">
+        <span>&Oslash; {{ '%.3f' % g.d_in }}&Prime; &middot; {{ '%.2f' % g.d_mm }} mm</span>
+        <span>{{ g.kcmil | f(1 if g.kcmil < 100 else 0) }} kcmil &middot; {{ g.mm2 | f(2 if g.mm2 < 10 else 1) }} mm&sup2;</span>
+      </div>
+    </div>
+    <div class="g-bars">
+      {% for t in ticks %}<i class="grid" style="left: {{ t | pct(max_amp) }}"></i>{% endfor %}
+      {% for key, cls in [('cu60','cu60'),('cu75','cu75'),('cu90','cu90'),('al75','al75')] %}
+      <div class="bar-line">
+        {% if g[key] %}
+        <div class="bar {{ cls }}" style="width: {{ g[key] | pct(max_amp) }}"></div>
+        <span class="bar-val num">{{ g[key] | f }}</span>
+        {% else %}
+        <span class="bar-na">{% if key == 'al75' %}no aluminum rating{% else %}—{% endif %}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="g-cap">
+      {% if g.cap_cu %}
+      <div class="cap num"><b>{{ g.cap_cu }}</b>A <small>Cu</small></div>
+      {% if g.cap_al %}<div class="cap al num"><b>{{ g.cap_al }}</b>A <small>Al</small></div>{% endif %}
+      {% else %}<span class="cap-none">sized from<br>ampacity</span>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="lower">
+  <div class="heat">
+    <div class="sec-head">
+      <h2><b>2</b> Hot or cold room? Multiply by this</h2>
+      <p>Ambient temperature correction. Multiply the ampacity for the insulation rating by the factor for the room or location temperature.</p>
+    </div>
+    <div class="heat-grid">
+      <div class="hrow hhead">
+        <div class="hlabel">Ambient</div>
+        {% for a in ambient %}<div class="hcell num"><b>{{ a.f }}</b><small>{{ a.c }} °C</small></div>{% endfor %}
+      </div>
+      {% for key, label in [('f60','60 °C'),('f75','75 °C'),('f90','90 °C')] %}
+      <div class="hrow">
+        <div class="hlabel">{{ label }} <small>insulation</small></div>
+        {% for a in ambient %}
+        <div class="hcell num{% if a[key] is none %} na{% endif %}" style="background: {{ a[key] | heat }}">{{ a[key] | f(2) if a[key] is not none else '×' }}</div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <div class="heat-foot">°F across the top, °C beneath. <b>×</b> = insulation not rated for that ambient.</div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="bundle">
+      <div class="sec-head">
+        <h2><b>3</b> Crowded raceway</h2>
+        <p>More than three current-carrying conductors in one raceway or cable: keep this percentage of the ampacity.</p>
+      </div>
+      <div class="chips">
+        {% for b in bundling %}<div class="chip"><span class="num">{{ b.n }}</span><b class="num">{{ b.pct }}</b></div>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="sec-head"><h2><b>4</b> Reading the chart</h2></div>
+  <ol>
+    <li><b>Start from the terminals.</b> On circuits of 100&nbsp;A or less (or 14&ndash;1&nbsp;AWG), the 60&nbsp;°C bar applies by default. Use the 75&nbsp;°C bar only when the breaker, panel and device terminals are all listed and marked for 75&nbsp;°C, as many 60/75&nbsp;°C-rated breakers are. NM-B cable is always sized from 60&nbsp;°C.</li>
+    <li><b>Small wire has a hard ceiling.</b> 14, 12 and 10&nbsp;AWG copper are limited to 15, 20 and 30&nbsp;A breakers; 12 and 10&nbsp;AWG aluminum to 15 and 25&nbsp;A. The bars can be longer, but the breaker can't.</li>
+    <li><b>The 90&nbsp;°C bar is a starting point.</b> Apply heat and crowding corrections to it, then check the result does not exceed the 60 or 75&nbsp;°C value your terminals allow.</li>
+    <li><b>Worked example:</b> 6 conductors of 10&nbsp;AWG THHN in a 104&nbsp;°F attic: 40&nbsp;A (90&nbsp;°C bar) &times; 0.91 &times; 80% = <span class="num">29.1&nbsp;A</span>. Compare that with the terminal value (30&nbsp;A at 60&nbsp;°C) and the 30&nbsp;A small-wire ceiling, and use the smallest. Long runs also need a voltage-drop check.</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <div class="qr-block">
+    <div class="qr">{{ qr | safe }}</div>
+    <div class="qr-cap">Scan for the full ampacity tables, calculators and derating guide</div>
+  </div>
+  <div class="foot-text">
+    <div class="foot-url brand-mark">wiresizing.com<span>/ampacity</span></div>
+    <p>Ampacity values follow NEC 2023 data for insulated conductors rated up to 2000&nbsp;V. Physical sizes from the ASTM&nbsp;B258 AWG definition. This chart is an original summary for quick reference — always confirm against the code edition adopted where you work and the equipment's listing, and have work inspected.</p>
+    <p class="muted">&copy; WireSizing &middot; printed reference, generated {{ built }} &middot; NEC&reg; is a registered trademark of the National Fire Protection Association (NFPA). WireSizing is not affiliated with or endorsed by the NFPA.</p>
+  </div>
+</footer>
+{% endblock %}

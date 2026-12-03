@@ -1,0 +1,51 @@
+{% extends "_base.html" %}
+{% block title %}Conduit Size Pocket Card{% endblock %}
+{% block description %}Smallest EMT or PVC Schedule 40 trade size for a given number of same-size THHN/THWN-2 wires.{% endblock %}
+{% block body %}
+{% for c in cards %}
+<section class="card">
+  <header class="card-head">
+    <div>
+      <div class="brand-mark eyebrow">Wire<span>Sizing</span> &middot; Pocket card, side {{ loop.index }} of {{ loop.length }}</div>
+      <h1>What size <span>{{ c.name }}</span>?</h1>
+    </div>
+    <div class="head-note">Pick your wire, count every wire<br>(ground included), read the <b>smallest conduit</b></div>
+  </header>
+
+  <div class="lookup">
+    <div class="lk-row lk-head">
+      <div class="lk-g">Wire <small>THHN</small></div>
+      <div class="lk-cells">
+        {% for n in counts %}<div class="lk-n num">{{ n }}<small> wires</small></div>{% endfor %}
+      </div>
+    </div>
+    {% for r in c.rows %}
+    <div class="lk-row">
+      <div class="lk-g num">{{ r.g }}<small> AWG</small></div>
+      <div class="lk-cells">
+        {% for p in r.picks %}
+        {% if p %}
+        {% set t = tone(p.tone) %}
+        <div class="pill num" style="background: {{ t[0] }}; color: {{ t[1] }}">{{ p.size | frac }}&Prime;</div>
+        {% else %}
+        <div class="pill over">&gt;4&Prime;</div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <footer class="card-foot">
+    <div class="qr">{{ c.qr | safe }}</div>
+    <div class="foot-text">
+      <div class="scale">
+        {% for s in sizes %}{% set t = tone(loop.index0) %}<span class="num" style="background: {{ t[0] }}; color: {{ t[1] }}">{{ s | frac }}&Prime;</span>{% endfor %}
+      </div>
+      <p>Same-size THHN/THWN-2 only, 40% fill for 3+ wires (31% for 2, 53% for 1), per NEC Chapter&nbsp;9 limits. Counts from wiresizing.com/conduit-fill. Mixed sizes or XHHW: scan for the calculator.</p>
+      <p class="tm">NEC&reg; is a registered trademark of the NFPA. WireSizing is not affiliated with the NFPA.</p>
+    </div>
+  </footer>
+</section>
+{% endfor %}
+{% endblock %}
