@@ -334,10 +334,15 @@ function cfReadConductors(areas) {
 
 // NEC Chapter 9, Note 7: when all conductors are the same size and insulation,
 // round the permitted count up if the calculation leaves a decimal of 0.8 or more.
+// The round-up only applies to a whole number of conductors: a lone conductor
+// larger than the 53% area (raw < 1) never rounds up to 1. This matches the
+// per-size conduit fill pages and NEC Annex C (e.g. 6 AWG THHN in 1/2" EMT = 2,
+// 1/0 THHN in 1/2" EMT = 0).
 function cfFits(c, capacity) {
   if (c.area <= capacity) return true;
   if (c.single === null) return false;
   const raw = capacity / c.single;
+  if (raw < 1) return false;
   const n = Math.floor(raw) + (raw - Math.floor(raw) >= 0.8 ? 1 : 0);
   return c.count <= n;
 }
