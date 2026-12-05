@@ -18,8 +18,8 @@
   --ok2: #0d9488; --ok2-soft: #ccfbf1;
   --warn: #d97706; --warn-soft: #fef3c7;
   --bad: #dc2626; --bad-soft: #fee2e2;
-  --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  --sans: 'Inter';            /* bundled in fonts/, no system fallback */
+  --mono: 'JetBrains Mono';   /* bundled in fonts/ (OFL), no system fallback */
 }
 
 * { box-sizing: border-box; }

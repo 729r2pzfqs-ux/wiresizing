@@ -259,6 +259,24 @@ def fonts_css() -> str:
     return '\n'.join(faces)
 
 
+def check_embedded_fonts(pdf: Path) -> None:
+    """Fail the build if anything but the bundled Inter / JetBrains Mono got embedded
+    (e.g. a system Menlo or Helvetica picked up for a missing glyph)."""
+    import zlib
+    raw = pdf.read_bytes()
+    chunks = [raw]
+    for m in re.finditer(rb'stream\r?\n(.*?)\r?\nendstream', raw, re.S):
+        try:
+            chunks.append(zlib.decompress(m.group(1)))
+        except zlib.error:
+            pass
+    names = {n.split(b'+', 1)[-1].decode() for c in chunks
+             for n in re.findall(rb'/(?:BaseFont|FontName)\s*/([A-Za-z0-9+\-]+)', c)}
+    stray = sorted(n for n in names if not n.startswith(('Inter', 'JetBrains-Mono', 'JetBrainsMono')))
+    if not names or stray:
+        raise SystemExit(f'{pdf.name}: unexpected embedded fonts {stray or "(none found)"}')
+
+
 def render(env, name: str, ctx: dict, out: Path):
     tpl = env.get_template(f'{name}.html')
     doc = tpl.render(**ctx, fonts_css=fonts_css(), built=date.today().isoformat(), domain=DOMAIN)
@@ -272,6 +290,7 @@ def render(env, name: str, ctx: dict, out: Path):
         pdf_identifier=True,
         custom_metadata=True,
     )
+    check_embedded_fonts(out)
     print(f'  wrote {out.relative_to(SITE)} ({out.stat().st_size // 1024} KB)')
 
 
