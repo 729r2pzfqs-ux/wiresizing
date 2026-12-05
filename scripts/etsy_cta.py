@@ -1,0 +1,68 @@
+"""Printable-version call-to-action boxes linking to the WorkshopCharts Etsy listings.
+
+One box per page at most. `cta_for(url)` returns the box for a site path or ''.
+Listing ids are Etsy listing ids; https://www.etsy.com/listing/<id> only works once the
+listing is published.
+"""
+from html import escape
+
+SHOP = 'https://www.etsy.com/shop/WorkshopCharts'
+IMG_BASE = '/assets/printables'
+
+# key: (listing id, image file stem, title, one-line description)
+PRODUCTS = {
+    'poster': ('4632870375', 'ampacity-poster', 'Wire Gauge and Ampacity Poster, 24×36',
+               'Copper and aluminum ampacity from 14 AWG to 4/0 with correction factors, each conductor drawn at actual size.'),
+    'vd': ('4632876882', 'voltage-drop-chart', 'Voltage Drop Chart, 11×17',
+           'Pre-calculated voltage drop for copper wire by size, load and run length up to 300 ft.'),
+    'conduit': ('4632877268', 'conduit-card', 'Conduit Fill Pocket Card, 6×4',
+                'The smallest EMT or PVC Schedule 40 conduit for 2 to 20 THHN wires, 14 AWG to 4/0.'),
+    'bundle': ('4632871407', 'bundle', 'Electrician Chart Bundle',
+               'The ampacity poster, the voltage drop chart and the conduit fill card in one download, '
+               'for less than buying them separately.'),
+}
+BUNDLE = 'bundle'
+# (match, product key): match is an exact path ('/x/') or a prefix ending in '*'
+RULES = [
+    ('/', 'bundle'),
+    ('/ampacity/*', 'poster'), ('/awg/*', 'poster'), ('/what-size/*', 'poster'), ('/breaker-size/*', 'poster'),
+    ('/nec/table-310-16/', 'poster'), ('/nec/table-310-15/', 'poster'),
+    ('/distance/*', 'vd'), ('/voltage-drop-formula/', 'vd'), ('/calculator/', 'vd'),
+    ('/conduit-fill/*', 'conduit'),
+]
+
+
+def _href(listing_id):
+    return f'https://www.etsy.com/listing/{listing_id}'
+
+
+def render(key):
+    lid, img, title, desc = PRODUCTS[key]
+    if key == BUNDLE:
+        second = f'<a class="wc-s" href="{SHOP}" target="_blank" rel="noopener">See every chart in the shop</a>'
+    else:
+        blid = PRODUCTS[BUNDLE][0]
+        second = (f'<a class="wc-s" href="{_href(blid)}" target="_blank" rel="noopener">'
+                  'Or get all three charts in the bundle</a>')
+    return ('<aside class="wc-cta" aria-label="Printable version">'
+            f'<img src="{IMG_BASE}/{img}.webp" alt="{escape(title)}" width="480" height="360" loading="lazy">'
+            '<div><p class="wc-k">Printable version</p>'
+            f'<p class="wc-t">{escape(title)}</p>'
+            f'<p class="wc-d">{escape(desc)} Instant PDF download from our Etsy shop.</p>'
+            f'<p class="wc-a"><a class="wc-b" href="{_href(lid)}" target="_blank" rel="noopener">Get it on Etsy</a>'
+            f'{second}</p></div></aside>')
+
+
+def product_for(path):
+    for match, key in RULES:
+        if match.endswith('*'):
+            if path.startswith(match[:-1]):
+                return key
+        elif path == match:
+            return key
+    return None
+
+
+def cta_for(path):
+    key = product_for(path)
+    return render(key) if key else ''
