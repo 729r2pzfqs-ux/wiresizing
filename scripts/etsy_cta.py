@@ -29,7 +29,7 @@ RULES = [
     ('/', 'bundle'),
     ('/ampacity/*', 'poster'), ('/awg/*', 'poster'), ('/what-size/*', 'poster'), ('/breaker-size/*', 'poster'),
     ('/nec/table-310-16/', 'poster'), ('/nec/table-310-15/', 'poster'),
-    ('/distance/*', 'vd'), ('/voltage-drop-formula/', 'vd'), ('/calculator/', 'vd'),
+    ('/distance/*', 'vd'), ('/voltage-drop-formula/', 'vd'), ('/voltage-drop-calculator/', 'vd'), ('/calculator/', 'vd'),
     ('/conduit-fill/*', 'conduit'),
 ]
 

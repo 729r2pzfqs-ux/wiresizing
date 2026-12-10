@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltage Drop Calculator — Drop in Volts &amp; % by Wire Size</title>
+<meta name="description" content="12 AWG copper carrying 20 A for 50 ft at 120 V drops 3.96 V (3.3%). Enter any wire size, length, load and voltage to get the drop in volts and percent.">
+<link rel="canonical" href="https://wiresizing.com/voltage-drop-calculator/">
+<link rel="alternate" hreflang="en" href="https://wiresizing.com/voltage-drop-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://wiresizing.com/voltage-drop-calculator/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="/assets/tailwind.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{font-family:'Inter',sans-serif}body{background:#f8fafc}</style>
+<meta property="og:title" content="Voltage Drop Calculator — Drop in Volts &amp; % by Wire Size">
+<meta property="og:description" content="12 AWG copper carrying 20 A for 50 ft at 120 V drops 3.96 V (3.3%). Enter any wire size, length, load and voltage to get the drop in volts and percent.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wiresizing.com/voltage-drop-calculator/">
+<meta property="og:site_name" content="WireSizing">
+<meta property="og:image" content="https://wiresizing.com/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voltage Drop Calculator — Drop in Volts &amp; % by Wire Size">
+<meta name="twitter:description" content="12 AWG copper carrying 20 A for 50 ft at 120 V drops 3.96 V (3.3%). Enter any wire size, length, load and voltage to get the drop in volts and percent.">
+<meta name="twitter:image" content="https://wiresizing.com/og-default.png">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','wait_for_update':500,'region':['BE','BG','CZ','DK','DE','EE','IE','GR','ES','FR','HR','IT','CY','LV','LT','LU','HU','MT','NL','AT','PL','PT','RO','SI','SK','FI','SE','GB','CH','IS','LI','NO']});gtag('consent','default',{'analytics_storage':'granted','ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted'});</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5861928596436289" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BB4F2WJZQG"></script>
+<script>gtag('js',new Date());gtag('config','G-BB4F2WJZQG');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Voltage Drop Calculator", "url": "https://wiresizing.com/voltage-drop-calculator/", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "description": "12 AWG copper carrying 20 A for 50 ft at 120 V drops 3.96 V (3.3%). Enter any wire size, length, load and voltage to get the drop in volts and percent.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an acceptable voltage drop?", "acceptedAnswer": {"@type": "Answer", "text": "The NEC recommends no more than 3% on a branch circuit and 5% in total for the feeder plus branch circuit, in informational notes to 210.19 and 215.2. These are recommendations, not enforceable rules, for most circuits, though a few articles such as fire pumps make limits mandatory. Motors, electronics and LED drivers all run better and last longer near the 3% mark."}}, {"@type": "Question", "name": "Do I enter the one-way or round-trip length?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the one-way length, from the panel or source to the load, measured along the cable route. The formula already doubles it for single-phase and DC circuits, because current flows out on one conductor and back on the other."}}, {"@type": "Question", "name": "Should I use the breaker size or the actual load?", "acceptedAnswer": {"@type": "Answer", "text": "Use the actual current the load draws. Voltage drop depends on the current flowing, so a 50 A breaker feeding a 32 A load drops voltage for 32 A. Use the breaker rating only if you want the worst case for a circuit whose load is not known yet."}}, {"@type": "Question", "name": "How do I convert watts to amps for the calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Switch the load unit to watts and the calculator does it: amps = watts ÷ volts for single-phase and DC, or watts ÷ (volts × 1.732) for three-phase. It assumes a power factor of 1, which is exact for resistive loads like heaters and close enough for most others; motors draw more current than this suggests."}}, {"@type": "Question", "name": "How can I reduce voltage drop?", "acceptedAnswer": {"@type": "Answer", "text": "Use a larger wire, raise the system voltage, shorten the run, or switch from aluminum to copper. Upsizing one or two gauges is the usual fix. Going from 120 V to 240 V for the same power halves the current and so quarters the percentage drop."}}, {"@type": "Question", "name": "How accurate is this voltage drop calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the direct-current resistance of each conductor at 75 °C from NEC Chapter 9, Table 8, which is the standard method. For large conductors on AC in steel conduit, NEC Chapter 9, Table 9 gives an effective impedance a few percent higher because of reactance, so treat results above about 1/0 as slightly optimistic."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wiresizing.com/"}, {"@type": "ListItem", "position": 2, "name": "Voltage Drop Calculator", "item": "https://wiresizing.com/voltage-drop-calculator/"}]}</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="LvsxKc/Jb0fFsVRNwiNEXg" async></script>
+</head>
+<body>
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="font-bold text-gray-900">WireSizing</div>
+        <div class="text-xs text-gray-500">Wire gauge reference &amp; calculator</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-5 text-sm">
+      <a href="/awg/" class="text-gray-600 hover:text-gray-900">AWG Chart</a>
+      <a href="/metric/" class="text-gray-600 hover:text-gray-900">Metric Sizes</a>
+      <a href="/conduit-fill/" class="text-gray-600 hover:text-gray-900">Conduit Fill</a>
+      <a href="/calculator/" class="text-gray-600 hover:text-gray-900">Calculator</a>
+      <div class="relative group">
+        <button class="text-gray-600 hover:text-gray-900 flex items-center gap-1">More <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="absolute right-0 top-full mt-1 w-56 bg-white rounded-xl shadow-lg border border-gray-200 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+          <a href="/ampacity/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Ampacity Tables</a>
+          <a href="/nec/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">NEC Tables</a>
+          <a href="/breaker-size/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Breaker Sizes</a>
+          <a href="/wire-types/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Wire Types</a>
+          <a href="/what-size/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Wire Size by Amps</a>
+          <a href="/motor-fla/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Motor FLA</a>
+          <a href="/box-fill/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Box Fill</a>
+          <a href="/grounding/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Grounding</a>
+          <a href="/wire-color-code/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Wire Color Code</a>
+          <a href="/ampacity/derating/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Derating Factors</a>
+          <a href="/appliances/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Appliance Wiring</a>
+          <a href="/distance/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Distance Charts</a>
+          <a href="/convert/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Conversions</a>
+          <a href="/materials/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Wire Materials</a>
+          <a href="/guides/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">Wiring Guides</a>
+          <div class="border-t border-gray-100 my-1"></div>
+          <a href="/about/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700">About</a>
+        </div>
+      </div>
+    </nav>
+    <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" aria-label="Open menu" class="md:hidden p-2">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 bg-white">
+    <a href="/awg/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">AWG Chart</a>
+    <a href="/metric/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Metric Sizes</a>
+    <a href="/conduit-fill/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Conduit Fill</a>
+    <a href="/calculator/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Calculator</a>
+    <a href="/ampacity/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Ampacity Tables</a>
+    <a href="/nec/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">NEC Tables</a>
+    <a href="/breaker-size/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Breaker Sizes</a>
+    <a href="/wire-types/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Wire Types</a>
+    <a href="/what-size/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Wire Size by Amps</a>
+    <a href="/motor-fla/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Motor FLA</a>
+    <a href="/box-fill/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Box Fill</a>
+    <a href="/grounding/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Grounding</a>
+    <a href="/wire-color-code/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Wire Color Code</a>
+    <a href="/ampacity/derating/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Derating Factors</a>
+    <a href="/appliances/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Appliance Wiring</a>
+    <a href="/distance/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Distance Charts</a>
+    <a href="/convert/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Conversions</a>
+    <a href="/materials/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Wire Materials</a>
+    <a href="/guides/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">Wiring Guides</a>
+    <a href="/about/" class="block px-4 py-3 text-gray-700 hover:bg-blue-50">About</a>
+  </div>
+</header>
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <nav class="text-sm text-gray-500 mb-6">
+    <a href="/" class="hover:text-blue-600">Home</a> &rsaquo;
+    <span class="text-gray-900">Voltage Drop Calculator</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">Voltage Drop Calculator</h1>
+  <p class="text-gray-600 mb-8">Enter the wire size, one-way length, load and system voltage to get the voltage drop in volts and as a percentage, the voltage left at the load, and the longest run that stays under 3%. Works for single-phase AC, DC and three-phase circuits, in copper or aluminum, using the conductor resistances in NEC Chapter 9, Table 8.</p>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <label for="vdSize" class="block text-sm font-medium text-gray-700 mb-1">Wire size</label>
+        <select id="vdSize" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"><option value="18">18 AWG</option><option value="16">16 AWG</option><option value="14">14 AWG</option><option value="12" selected>12 AWG</option><option value="10">10 AWG</option><option value="8">8 AWG</option><option value="6">6 AWG</option><option value="4">4 AWG</option><option value="3">3 AWG</option><option value="2">2 AWG</option><option value="1">1 AWG</option><option value="1/0">1/0 AWG</option><option value="2/0">2/0 AWG</option><option value="3/0">3/0 AWG</option><option value="4/0">4/0 AWG</option><option value="250">250 kcmil</option><option value="300">300 kcmil</option><option value="350">350 kcmil</option><option value="400">400 kcmil</option><option value="500">500 kcmil</option><option value="600">600 kcmil</option><option value="750">750 kcmil</option><option value="1000">1000 kcmil</option></select>
+      </div>
+      <div>
+        <label for="vdMat" class="block text-sm font-medium text-gray-700 mb-1">Conductor material</label>
+        <select id="vdMat" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="cu" selected>Copper</option>
+          <option value="al">Aluminum</option>
+        </select>
+      </div>
+      <div>
+        <label for="vdLen" class="block text-sm font-medium text-gray-700 mb-1">One-way length</label>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="number" id="vdLen" value="50" min="1" step="any" inputmode="decimal" class="col-span-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <select id="vdLenUnit" aria-label="Length unit" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <option value="ft" selected>feet</option>
+            <option value="m">meters</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="vdLoad" class="block text-sm font-medium text-gray-700 mb-1">Load</label>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="number" id="vdLoad" value="20" min="0.01" step="any" inputmode="decimal" class="col-span-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <select id="vdLoadUnit" aria-label="Load unit" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <option value="A" selected>amps</option>
+            <option value="W">watts</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="vdVolt" class="block text-sm font-medium text-gray-700 mb-1">System voltage</label>
+        <select id="vdVolt" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="12">12 V (DC, solar, RV)</option>
+          <option value="24">24 V (DC, low-voltage)</option>
+          <option value="48">48 V (DC, battery)</option>
+          <option value="120" selected>120 V</option>
+          <option value="208">208 V</option>
+          <option value="230">230 V</option>
+          <option value="240">240 V</option>
+          <option value="277">277 V</option>
+          <option value="480">480 V</option>
+          <option value="other">Other voltage&hellip;</option>
+        </select>
+        <input type="number" id="vdVoltOther" min="1" max="1000" step="any" inputmode="decimal" placeholder="Enter voltage" aria-label="Other voltage" class="hidden mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+      </div>
+      <div>
+        <label for="vdPhase" class="block text-sm font-medium text-gray-700 mb-1">Circuit type</label>
+        <select id="vdPhase" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="1" selected>Single-phase AC or DC (2-wire)</option>
+          <option value="3">Three-phase AC</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" onclick="vdCalculate(false)" class="w-full mt-6 bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition-colors">Calculate Voltage Drop</button>
+
+    <div id="vdError" class="mt-6 hidden bg-red-50 border border-red-200 rounded-xl p-4" role="alert">
+      <p class="text-sm text-red-800"><strong>Check your inputs:</strong> <span id="vdErrorText"></span></p>
+    </div>
+
+    <div id="vdResult" class="mt-6 hidden" aria-live="polite">
+      <div id="vdBox" class="border rounded-xl p-6">
+        <div class="grid grid-cols-2 gap-4 text-center">
+          <div>
+            <div class="text-sm text-gray-600 font-medium">Voltage drop</div>
+            <div id="vdVolts" class="text-4xl font-bold mt-1"></div>
+          </div>
+          <div>
+            <div class="text-sm text-gray-600 font-medium">Percent drop</div>
+            <div id="vdPct" class="text-4xl font-bold mt-1"></div>
+          </div>
+        </div>
+        <div id="vdVerdict" class="text-center font-semibold mt-4"></div>
+        <div id="vdDetails" class="text-sm text-gray-700 mt-4 space-y-1"></div>
+        <div id="vdLinks" class="text-sm mt-3 text-center"></div>
+      </div>
+      <div id="vdWarn" class="hidden mt-4 bg-amber-50 border border-amber-300 rounded-xl p-4">
+        <p class="text-sm text-amber-900" id="vdWarnText"></p>
+      </div>
+      <div class="mt-6 border border-gray-200 rounded-xl overflow-hidden">
+        <div class="bg-gray-50 px-4 py-3 border-b border-gray-200">
+          <h2 class="font-bold text-gray-900 text-sm" id="vdTableTitle">Voltage drop for every wire size</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left border-b border-gray-200">
+                <th scope="col" class="py-2 px-4 font-semibold text-gray-700">Wire size</th>
+                <th scope="col" class="py-2 px-4 font-semibold text-gray-700">Drop</th>
+                <th scope="col" class="py-2 px-4 font-semibold text-gray-700">Percent</th>
+                <th scope="col" class="py-2 px-4 font-semibold text-gray-700">At the load</th>
+              </tr>
+            </thead>
+            <tbody id="vdTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
+    <h2 class="text-xl font-bold text-gray-900 mb-3">How the calculator works</h2>
+    <p class="text-gray-700 text-sm mb-4">Voltage drop is Ohm's law applied to the wire itself: the load current multiplied by the resistance of the conductors it flows through. The calculator uses the standard NEC method:</p>
+    <div class="bg-gray-50 rounded-xl p-4 mb-4 text-sm space-y-2">
+      <p class="font-mono text-gray-900">Single-phase or DC: VD = 2 × I × R × L ÷ 1000</p>
+      <p class="font-mono text-gray-900">Three-phase: VD = 1.732 × I × R × L ÷ 1000</p>
+      <p class="font-mono text-gray-900">Percent drop = VD ÷ system voltage × 100</p>
+    </div>
+    <p class="text-gray-700 text-sm mb-3"><strong>I</strong> is the load current in amps, <strong>L</strong> is the one-way length in feet (meters are converted at 3.281 ft per meter), and <strong>R</strong> is the conductor resistance in ohms per 1000 feet at 75&nbsp;&deg;C from NEC Chapter 9, Table 8. The 2 covers the out-and-back path of a two-wire circuit; in a balanced three-phase circuit it becomes &radic;3.</p>
+    <p class="text-gray-700 text-sm">The full derivation, the resistance table and the formula rearranged to solve for wire size or maximum distance are on the <a href="/voltage-drop-formula/" class="text-blue-600 hover:underline">voltage drop formula</a> page. If you know the load and distance but not the wire size, the <a href="/calculator/" class="text-blue-600 hover:underline">wire size calculator</a> picks the smallest gauge that meets both ampacity and your voltage drop target.</p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-8">
+    <div class="bg-gray-50 px-4 py-3 border-b border-gray-200">
+      <h2 class="font-bold text-gray-900">Longest run at 3% voltage drop, copper</h2>
+      <p class="text-xs text-gray-500">One-way distance, single-phase, each wire loaded to a typical circuit rating</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left border-b border-gray-200">
+            <th scope="col" class="py-2 px-4 font-semibold text-gray-700">Wire</th>
+            <th scope="col" class="py-2 px-4 font-semibold text-gray-700">Load</th>
+            <th scope="col" class="py-2 px-4 font-semibold text-gray-700">Max at 120 V</th>
+            <th scope="col" class="py-2 px-4 font-semibold text-gray-700">Max at 240 V</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr class="border-b border-gray-100"><td class="py-2 px-4 font-medium">14 AWG</td><td class="py-2 px-4">15 A</td><td class="py-2 px-4 font-bold text-blue-600">38 ft</td><td class="py-2 px-4 font-bold text-blue-600">76 ft</td></tr>
+<tr class="border-b border-gray-100 bg-gray-50"><td class="py-2 px-4 font-medium">12 AWG</td><td class="py-2 px-4">20 A</td><td class="py-2 px-4 font-bold text-blue-600">45 ft</td><td class="py-2 px-4 font-bold text-blue-600">90 ft</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 px-4 font-medium">10 AWG</td><td class="py-2 px-4">30 A</td><td class="py-2 px-4 font-bold text-blue-600">48 ft</td><td class="py-2 px-4 font-bold text-blue-600">96 ft</td></tr>
+<tr class="border-b border-gray-100 bg-gray-50"><td class="py-2 px-4 font-medium">8 AWG</td><td class="py-2 px-4">40 A</td><td class="py-2 px-4 font-bold text-blue-600">57 ft</td><td class="py-2 px-4 font-bold text-blue-600">115 ft</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 px-4 font-medium">6 AWG</td><td class="py-2 px-4">50 A</td><td class="py-2 px-4 font-bold text-blue-600">73 ft</td><td class="py-2 px-4 font-bold text-blue-600">146 ft</td></tr>
+<tr class="border-b border-gray-100 bg-gray-50"><td class="py-2 px-4 font-medium">4 AWG</td><td class="py-2 px-4">70 A</td><td class="py-2 px-4 font-bold text-blue-600">83 ft</td><td class="py-2 px-4 font-bold text-blue-600">166 ft</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 px-4 font-medium">2 AWG</td><td class="py-2 px-4">90 A</td><td class="py-2 px-4 font-bold text-blue-600">103 ft</td><td class="py-2 px-4 font-bold text-blue-600">206 ft</td></tr>
+<tr class="border-b border-gray-100 bg-gray-50"><td class="py-2 px-4 font-medium">1/0 AWG</td><td class="py-2 px-4">125 A</td><td class="py-2 px-4 font-bold text-blue-600">118 ft</td><td class="py-2 px-4 font-bold text-blue-600">236 ft</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 px-4 font-medium">2/0 AWG</td><td class="py-2 px-4">145 A</td><td class="py-2 px-4 font-bold text-blue-600">128 ft</td><td class="py-2 px-4 font-bold text-blue-600">256 ft</td></tr>
+<tr class="border-b border-gray-100 bg-gray-50"><td class="py-2 px-4 font-medium">4/0 AWG</td><td class="py-2 px-4">195 A</td><td class="py-2 px-4 font-bold text-blue-600">151 ft</td><td class="py-2 px-4 font-bold text-blue-600">303 ft</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="px-4 py-3 bg-gray-50 border-t border-gray-200 text-xs text-gray-600">Distances scale inversely with current: half the load doubles the distance. For a different load, voltage or aluminum wire, use the calculator above or the <a href="/distance/" class="text-blue-600 hover:underline">voltage drop by distance charts</a>.</div>
+  </div>
+
+  <h2 class="text-2xl font-bold text-gray-900 mb-4">Worked examples</h2>
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+    <h3 class="text-lg font-bold text-gray-900 mb-2">Example 1 — 15 A bedroom circuit, 14 AWG copper, 75 feet, 120 V</h3>
+    <p class="text-gray-600 text-sm mb-4">A 15 amp lighting and receptacle circuit to the far end of the house, loaded to its full 15 A.</p>
+    <div class="bg-gray-50 rounded-xl p-4 text-sm space-y-1">
+      <p class="text-gray-700">VD = 2 × 15 A × 3.14 Ω × 75 ft ÷ 1000 = <strong>7.07 V</strong></p>
+      <p class="text-gray-700">7.07 V ÷ 120 V = <strong>5.9%</strong>, so the load sees 112.9 V</p>
+    </div>
+    <p class="text-gray-700 text-sm mt-4">That is well past the 3% recommendation. Moving up to 12 AWG cuts the drop to 4.46 V (3.7%), and 10 AWG brings it to 2.79 V (2.3%). On long 120 V runs it is common to pull 12 AWG on a 15 A breaker purely for voltage drop, which the NEC allows: the breaker protects the smaller of the two limits, and a larger wire is always permitted.</p>
+    <a href="/voltage-drop-calculator/?size=14&len=75&amps=15&v=120" class="inline-block mt-3 text-sm text-blue-600 font-medium hover:underline">Open this example in the calculator &rarr;</a>
+  </div>
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+    <h3 class="text-lg font-bold text-gray-900 mb-2">Example 2 — 48 A EV charger, 6 AWG copper, 100 feet, 240 V</h3>
+    <p class="text-gray-600 text-sm mb-4">A Level 2 charger set to 48 A continuous on a 60 A breaker, mounted 100 feet from the panel in a detached garage.</p>
+    <div class="bg-gray-50 rounded-xl p-4 text-sm space-y-1">
+      <p class="text-gray-700">VD = 2 × 48 A × 0.491 Ω × 100 ft ÷ 1000 = <strong>4.71 V</strong></p>
+      <p class="text-gray-700">4.71 V ÷ 240 V = <strong>1.96%</strong>, comfortably under 3%</p>
+    </div>
+    <p class="text-gray-700 text-sm mt-4">Voltage drop is not the limiting factor here, ampacity is: a 48 A continuous load needs conductors rated for 125% of it, 60 A, which is why 6 AWG copper is the minimum. 8 AWG would drop only 3.1% but is too small for the load. Always check ampacity first with the <a href="/calculator/" class="text-blue-600 hover:underline">wire size calculator</a>.</p>
+    <a href="/voltage-drop-calculator/?size=6&len=100&amps=48&v=240" class="inline-block mt-3 text-sm text-blue-600 font-medium hover:underline">Open this example in the calculator &rarr;</a>
+  </div>
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+    <h3 class="text-lg font-bold text-gray-900 mb-2">Example 3 — 12 V DC lighting or solar, 10 AWG copper, 25 feet, 10 A</h3>
+    <p class="text-gray-600 text-sm mb-4">A 120 W load on a 12 V battery or low-voltage transformer, 25 feet from the source. A two-wire DC circuit uses the same factor of 2 as single-phase AC.</p>
+    <div class="bg-gray-50 rounded-xl p-4 text-sm space-y-1">
+      <p class="text-gray-700">VD = 2 × 10 A × 1.24 Ω × 25 ft ÷ 1000 = <strong>0.62 V</strong></p>
+      <p class="text-gray-700">0.62 V ÷ 12 V = <strong>5.2%</strong></p>
+    </div>
+    <p class="text-gray-700 text-sm mt-4">Half a volt sounds small, but on a 12 V system it is over 5%. Low-voltage circuits suffer most because the same drop in volts is a much bigger share of the supply. 8 AWG gives 3.2% and 6 AWG gives 2.0%. This is why solar and RV wiring often looks oversized next to its current.</p>
+    <a href="/voltage-drop-calculator/?size=10&len=25&amps=10&v=12" class="inline-block mt-3 text-sm text-blue-600 font-medium hover:underline">Open this example in the calculator &rarr;</a>
+  </div>
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6">
+    <h3 class="text-lg font-bold text-gray-900 mb-2">Example 4 — three-phase 480 V feeder, 1/0 copper, 300 feet, 100 A</h3>
+    <p class="text-gray-600 text-sm mb-4">A balanced 100 A three-phase load at the end of a 300-foot feeder. Three-phase replaces the 2 with √3, about 1.732.</p>
+    <div class="bg-gray-50 rounded-xl p-4 text-sm space-y-1">
+      <p class="text-gray-700">VD = 1.732 × 100 A × 0.122 Ω × 300 ft ÷ 1000 = <strong>6.34 V</strong></p>
+      <p class="text-gray-700">6.34 V ÷ 480 V = <strong>1.32%</strong></p>
+    </div>
+    <p class="text-gray-700 text-sm mt-4">Higher system voltage is the most powerful way to beat voltage drop. The same 6.3 V on a 120 V circuit would be over 5%; on 480 V it barely registers. That is why long commercial and industrial runs are fed at 480 V and stepped down near the load.</p>
+    <a href="/voltage-drop-calculator/?size=1%2F0&len=300&amps=100&v=480&ph=3" class="inline-block mt-3 text-sm text-blue-600 font-medium hover:underline">Open this example in the calculator &rarr;</a>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
+    <h2 class="text-xl font-bold text-gray-900 mb-3">What to do when the drop is too high</h2>
+    <ul class="text-gray-700 text-sm space-y-2 list-disc pl-5">
+      <li><strong>Upsize the conductors.</strong> Each step of about three AWG sizes halves the resistance, so going from 12 to 10 AWG cuts the drop by roughly 37%. This is the usual fix. If you upsize the circuit conductors for voltage drop, NEC 250.122(B) requires the equipment ground to be upsized in proportion.</li>
+      <li><strong>Raise the voltage.</strong> The same power at 240 V draws half the current of 120 V, and the drop is a smaller share of a bigger number, so the percentage falls to a quarter.</li>
+      <li><strong>Shorten the run.</strong> Drop is directly proportional to length. Relocating a subpanel closer to the loads often beats pulling heavy feeders to each one.</li>
+      <li><strong>Use copper instead of aluminum.</strong> Aluminum has about 1.6 times the resistance of copper at the same size, which is why aluminum feeders are typically sized two gauges larger.</li>
+    </ul>
+  </div>
+
+  <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-8">
+    <p class="text-sm text-yellow-800"><strong>Disclaimer:</strong> This calculator is for reference only. It checks voltage drop, not ampacity, insulation rating, conduit fill or derating. Always confirm the conductor is rated for the load, follow your local code, and consult a licensed electrician for actual electrical work.</p>
+  </div>
+
+  <!-- faq:start -->
+  <section id="faq" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+    <h2 class="font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+    <div class="space-y-3">
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-1">What is an acceptable voltage drop?</h3>
+        <p class="text-sm text-gray-700">The NEC recommends no more than 3% on a branch circuit and 5% in total for the feeder plus branch circuit, in informational notes to 210.19 and 215.2. These are recommendations, not enforceable rules, for most circuits, though a few articles such as fire pumps make limits mandatory. Motors, electronics and LED drivers all run better and last longer near the 3% mark.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-1">Do I enter the one-way or round-trip length?</h3>
+        <p class="text-sm text-gray-700">Enter the one-way length, from the panel or source to the load, measured along the cable route. The formula already doubles it for single-phase and DC circuits, because current flows out on one conductor and back on the other.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-1">Should I use the breaker size or the actual load?</h3>
+        <p class="text-sm text-gray-700">Use the actual current the load draws. Voltage drop depends on the current flowing, so a 50 A breaker feeding a 32 A load drops voltage for 32 A. Use the breaker rating only if you want the worst case for a circuit whose load is not known yet.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-1">How do I convert watts to amps for the calculator?</h3>
+        <p class="text-sm text-gray-700">Switch the load unit to watts and the calculator does it: amps = watts ÷ volts for single-phase and DC, or watts ÷ (volts × 1.732) for three-phase. It assumes a power factor of 1, which is exact for resistive loads like heaters and close enough for most others; motors draw more current than this suggests.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-1">How can I reduce voltage drop?</h3>
+        <p class="text-sm text-gray-700">Use a larger wire, raise the system voltage, shorten the run, or switch from aluminum to copper. Upsizing one or two gauges is the usual fix. Going from 120 V to 240 V for the same power halves the current and so quarters the percentage drop.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-1">How accurate is this voltage drop calculator?</h3>
+        <p class="text-sm text-gray-700">It uses the direct-current resistance of each conductor at 75 °C from NEC Chapter 9, Table 8, which is the standard method. For large conductors on AC in steel conduit, NEC Chapter 9, Table 9 gives an effective impedance a few percent higher because of reactance, so treat results above about 1/0 as slightly optimistic.</p>
+      </div>
+    </div>
+  </section>
+  <!-- faq:end -->
+  <div class="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+    <h4 class="font-bold text-gray-900 mb-2">Related</h4>
+    <a href="/calculator/" class="block py-2 px-3 rounded hover:bg-blue-50 text-sm text-blue-600">Wire size calculator &rarr;</a>
+    <a href="/voltage-drop-formula/" class="block py-2 px-3 rounded hover:bg-blue-50 text-sm text-blue-600">Voltage drop formula with worked examples &rarr;</a>
+    <a href="/distance/" class="block py-2 px-3 rounded hover:bg-blue-50 text-sm text-blue-600">Voltage drop by distance charts &rarr;</a>
+    <a href="/conduit-fill/calculator/" class="block py-2 px-3 rounded hover:bg-blue-50 text-sm text-blue-600">Conduit fill calculator &rarr;</a>
+    <a href="/nec/table-310-16/" class="block py-2 px-3 rounded hover:bg-blue-50 text-sm text-blue-600">NEC Table 310.16 — conductor ampacity &rarr;</a>
+  </div>
+</div>
+
+<script>
+// Ohms per 1000 ft at 75°C, NEC Chapter 9 Table 8 (cu/al). acu/aal: usable ampacity,
+// NEC Table 310.16 at 75°C limited by 240.4(D); null where the size is not made in aluminum.
+const vdWires = [{"s": "18", "l": "18 AWG", "cu": 7.95, "al": null, "acu": 7, "aal": null}, {"s": "16", "l": "16 AWG", "cu": 4.99, "al": null, "acu": 10, "aal": null}, {"s": "14", "l": "14 AWG", "cu": 3.14, "al": null, "acu": 15, "aal": null}, {"s": "12", "l": "12 AWG", "cu": 1.98, "al": 3.25, "acu": 20, "aal": 15}, {"s": "10", "l": "10 AWG", "cu": 1.24, "al": 2.04, "acu": 30, "aal": 25}, {"s": "8", "l": "8 AWG", "cu": 0.778, "al": 1.28, "acu": 50, "aal": 40}, {"s": "6", "l": "6 AWG", "cu": 0.491, "al": 0.808, "acu": 65, "aal": 50}, {"s": "4", "l": "4 AWG", "cu": 0.308, "al": 0.508, "acu": 85, "aal": 65}, {"s": "3", "l": "3 AWG", "cu": 0.245, "al": 0.403, "acu": 100, "aal": 75}, {"s": "2", "l": "2 AWG", "cu": 0.194, "al": 0.319, "acu": 115, "aal": 90}, {"s": "1", "l": "1 AWG", "cu": 0.154, "al": 0.253, "acu": 130, "aal": 100}, {"s": "1/0", "l": "1/0 AWG", "cu": 0.122, "al": 0.201, "acu": 150, "aal": 120}, {"s": "2/0", "l": "2/0 AWG", "cu": 0.0967, "al": 0.159, "acu": 175, "aal": 135}, {"s": "3/0", "l": "3/0 AWG", "cu": 0.0766, "al": 0.126, "acu": 200, "aal": 155}, {"s": "4/0", "l": "4/0 AWG", "cu": 0.0608, "al": 0.1, "acu": 230, "aal": 180}, {"s": "250", "l": "250 kcmil", "cu": 0.0515, "al": 0.0847, "acu": 255, "aal": 205}, {"s": "300", "l": "300 kcmil", "cu": 0.0429, "al": 0.0707, "acu": 285, "aal": 230}, {"s": "350", "l": "350 kcmil", "cu": 0.0367, "al": 0.0605, "acu": 310, "aal": 250}, {"s": "400", "l": "400 kcmil", "cu": 0.0321, "al": 0.0529, "acu": 335, "aal": 270}, {"s": "500", "l": "500 kcmil", "cu": 0.0258, "al": 0.0424, "acu": 380, "aal": 310}, {"s": "600", "l": "600 kcmil", "cu": 0.0214, "al": 0.0353, "acu": 420, "aal": 340}, {"s": "750", "l": "750 kcmil", "cu": 0.0171, "al": 0.0282, "acu": 475, "aal": 385}, {"s": "1000", "l": "1000 kcmil", "cu": 0.0129, "al": 0.0212, "acu": 545, "aal": 445}];
+const vdDistSlugs = ['14','12','10','8','6','4','2','1-0','2-0','4-0'];
+const FT_PER_M = 3.28084;
+
+function vdErr(msg, el) {
+  document.getElementById('vdErrorText').textContent = msg;
+  document.getElementById('vdError').classList.remove('hidden');
+  document.getElementById('vdResult').classList.add('hidden');
+  if (el) el.focus();
+}
+
+function vdNum(id, label, min, max) {
+  const el = document.getElementById(id);
+  const raw = el.value.trim();
+  const v = Number(raw);
+  if (raw === '' || !isFinite(v)) { vdErr(label + ' must be a number.', el); return null; }
+  if (v < min || v > max) { vdErr(label + ' must be between ' + min + ' and ' + max + '. You entered ' + raw + '.', el); return null; }
+  return v;
+}
+
+function vdFmt(n, d) { return n.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}); }
+function vdLabel(w) { return w.l; }
+
+function vdVoltage() {
+  const sel = document.getElementById('vdVolt');
+  if (sel.value !== 'other') return Number(sel.value);
+  return vdNum('vdVoltOther', 'Voltage', 1, 1000);
+}
+
+function vdCalculate(initial) {
+  document.getElementById('vdError').classList.add('hidden');
+  document.getElementById('vdWarn').classList.add('hidden');
+
+  const size = document.getElementById('vdSize').value;
+  const mat = document.getElementById('vdMat').value;
+  const phase = Number(document.getElementById('vdPhase').value);
+  const lenUnit = document.getElementById('vdLenUnit').value;
+  const loadUnit = document.getElementById('vdLoadUnit').value;
+  const w = vdWires.find(x => x.s === size);
+
+  const volts = vdVoltage(); if (volts === null) return;
+  const len = vdNum('vdLen', 'Length', 0.1, lenUnit === 'm' ? 3000 : 10000); if (len === null) return;
+  const load = vdNum('vdLoad', 'Load', 0.01, loadUnit === 'W' ? 1000000 : 2000); if (load === null) return;
+
+  const r = w[mat];
+  if (r === null) {
+    vdErr(w.l + ' is not made as aluminum building wire. Aluminum starts at 12 AWG; choose a larger size or switch to copper.', document.getElementById('vdSize'));
+    return;
+  }
+
+  const k = phase === 3 ? 1.732 : 2;
+  const amps = loadUnit === 'W' ? load / (volts * (phase === 3 ? 1.732 : 1)) : load;
+  const ft = lenUnit === 'm' ? len * FT_PER_M : len;
+  const drop = k * amps * r * ft / 1000;
+  const pct = drop / volts * 100;
+  const atLoad = Math.max(0, volts - drop);
+  const matName = mat === 'cu' ? 'copper' : 'aluminum';
+  const unitLen = v => lenUnit === 'm' ? vdFmt(v / FT_PER_M, 1) + ' m' : vdFmt(v, 0) + ' ft';
+
+  const band = pct <= 3 ? 'ok' : pct <= 5 ? 'warn' : 'bad';
+  const box = document.getElementById('vdBox');
+  box.className = 'border rounded-xl p-6 ' + (band === 'ok' ? 'bg-green-50 border-green-300' : band === 'warn' ? 'bg-amber-50 border-amber-300' : 'bg-red-50 border-red-300');
+  const tone = band === 'ok' ? 'text-green-700' : band === 'warn' ? 'text-amber-700' : 'text-red-700';
+  document.getElementById('vdVolts').className = 'text-4xl font-bold mt-1 ' + tone;
+  document.getElementById('vdPct').className = 'text-4xl font-bold mt-1 ' + tone;
+  document.getElementById('vdVolts').textContent = vdFmt(drop, drop < 10 ? 2 : 1) + ' V';
+  document.getElementById('vdPct').textContent = vdFmt(pct, 2) + '%';
+  const verdict = document.getElementById('vdVerdict');
+  verdict.className = 'text-center font-semibold mt-4 ' + (band === 'ok' ? 'text-green-800' : band === 'warn' ? 'text-amber-900' : 'text-red-800');
+  verdict.textContent = band === 'ok' ? 'Within the NEC 3% branch-circuit recommendation'
+    : band === 'warn' ? 'Over 3%: acceptable only if the feeder drop keeps the total under 5%'
+    : 'Over 5%: the load will see noticeably low voltage';
+
+  const max3 = 0.03 * volts * 1000 / (k * amps * r);
+  const max5 = 0.05 * volts * 1000 / (k * amps * r);
+  let fit = null;
+  for (const x of vdWires) {
+    if (x[mat] === null) continue;
+    if (k * amps * x[mat] * ft / 1000 / volts * 100 <= 3) { fit = x; break; }
+  }
+  const details = [
+    '<strong>' + vdFmt(atLoad, 1) + ' V</strong> at the load from a ' + vdFmt(volts, volts % 1 ? 1 : 0) + ' V supply, ' + w.l + ' ' + matName + ', ' + unitLen(ft) + ' one way, ' + vdFmt(amps, amps < 10 ? 2 : 1) + ' A' + (loadUnit === 'W' ? ' (' + vdFmt(load, 0) + ' W)' : '') + (phase === 3 ? ', three-phase' : '') + '.',
+    'Longest run for this wire and load: <strong>' + unitLen(max3) + '</strong> at 3%, ' + unitLen(max5) + ' at 5%.',
+    fit ? (fit.s === size ? 'This is the smallest ' + matName + ' size that stays under 3% for this run.'
+                          : 'Smallest ' + matName + ' size under 3% for this run: <strong>' + fit.l + '</strong>.')
+        : 'No ' + matName + ' size up to 1000 kcmil stays under 3% here. Raise the voltage, shorten the run or use parallel conductors.'
+  ];
+  document.getElementById('vdDetails').innerHTML = details.map(d => '<p>' + d + '</p>').join('');
+
+  let links = '';
+  const slug = size.replace('/', '-');
+  if (!/^(250|300|350|400|500|600|750|1000)$/.test(size)) links += '<a href="/awg/' + slug + '/" class="text-blue-600 hover:underline">' + w.l + ' specifications</a>';
+  else links += '<a href="/awg/' + size + '-kcmil/" class="text-blue-600 hover:underline">' + w.l + ' specifications</a>';
+  if (vdDistSlugs.includes(slug) && mat === 'cu') links += ' &middot; <a href="/distance/' + slug + '-awg-100-feet/" class="text-blue-600 hover:underline">' + w.l + ' voltage drop chart</a>';
+  document.getElementById('vdLinks').innerHTML = links;
+
+  const amp = mat === 'cu' ? w.acu : w.aal;
+  if (amp !== null && amps > amp) {
+    document.getElementById('vdWarnText').innerHTML = 'Ampacity check: ' + vdFmt(amps, 1) + ' A is more than ' + w.l + ' ' + matName +
+      ' is rated to carry (' + amp + ' A at 75 &deg;C' + (['18','16','14','12','10'].includes(size) ? ', limited by NEC 240.4(D)' : '') +
+      '). Voltage drop is only half the job. Use the <a href="/calculator/" class="text-blue-600 hover:underline">wire size calculator</a> to size for both.';
+    document.getElementById('vdWarn').classList.remove('hidden');
+  }
+
+  let rows = '';
+  for (const x of vdWires) {
+    if (x[mat] === null) continue;
+    const d = k * amps * x[mat] * ft / 1000, p = d / volts * 100;
+    const mark = p <= 3 ? 'text-green-700' : p <= 5 ? 'text-amber-700' : 'text-red-700';
+    const sel = x.s === size;
+    rows += '<tr class="border-b border-gray-100' + (sel ? ' bg-blue-50 font-semibold' : '') + '">' +
+      '<td class="py-2 px-4">' + x.l + (sel ? ' (selected)' : '') + '</td>' +
+      '<td class="py-2 px-4">' + vdFmt(d, d < 10 ? 2 : 1) + ' V</td>' +
+      '<td class="py-2 px-4 font-bold ' + mark + '">' + vdFmt(p, 2) + '%</td>' +
+      '<td class="py-2 px-4">' + vdFmt(Math.max(0, volts - d), 1) + ' V</td></tr>';
+  }
+  document.getElementById('vdTable').innerHTML = rows;
+  document.getElementById('vdTableTitle').textContent = 'Voltage drop for every ' + matName + ' wire size at ' + vdFmt(amps, 1) + ' A over ' + unitLen(ft);
+  document.getElementById('vdResult').classList.remove('hidden');
+
+  // Keep the inputs in the address bar so a result can be bookmarked or shared.
+  if (!initial) try {
+    const q = new URLSearchParams();
+    q.set('size', size); q.set('len', String(len)); if (lenUnit === 'm') q.set('unit', 'm');
+    q.set(loadUnit === 'W' ? 'w' : 'amps', String(load)); q.set('v', String(volts));
+    if (mat === 'al') q.set('mat', 'al'); if (phase === 3) q.set('ph', '3');
+    history.replaceState(null, '', location.pathname + '?' + q.toString());
+  } catch (e) {}
+}
+
+document.getElementById('vdVolt').addEventListener('change', function () {
+  document.getElementById('vdVoltOther').classList.toggle('hidden', this.value !== 'other');
+});
+
+// Prefill from the query string (?size=10&len=100&amps=30&v=240&mat=al&ph=3&unit=m or w=1500).
+(function () {
+  const q = new URLSearchParams(location.search);
+  const set = (id, v) => { if (v !== null && v !== '') document.getElementById(id).value = v; };
+  if (q.get('size') && vdWires.some(x => x.s === q.get('size'))) set('vdSize', q.get('size'));
+  if (q.get('mat') === 'al') set('vdMat', 'al');
+  set('vdLen', q.get('len'));
+  if (q.get('unit') === 'm') set('vdLenUnit', 'm');
+  if (q.get('w')) { set('vdLoad', q.get('w')); set('vdLoadUnit', 'W'); } else set('vdLoad', q.get('amps'));
+  if (q.get('ph') === '3') set('vdPhase', '3');
+  const v = q.get('v');
+  if (v) {
+    const sel = document.getElementById('vdVolt');
+    if ([...sel.options].some(o => o.value === v)) sel.value = v;
+    else { sel.value = 'other'; set('vdVoltOther', v); document.getElementById('vdVoltOther').classList.remove('hidden'); }
+  }
+  vdCalculate(true);
+})();
+</script>
+
+<!-- printable-cta --><div class="wc-wrap"><aside class="wc-cta" aria-label="Printable version"><img src="/assets/printables/voltage-drop-chart.webp" alt="Voltage Drop Chart, 11×17" width="480" height="360" loading="lazy"><div><p class="wc-k">Printable or printed</p><p class="wc-t">Voltage Drop Chart, 11×17</p><p class="wc-d">Pre-calculated voltage drop for copper wire by size, load and run length up to 300 ft. Instant PDF download, or order it printed and shipped, from our Etsy shop.</p><p class="wc-a"><a class="wc-b" href="https://www.etsy.com/listing/4632876882" target="_blank" rel="noopener">Get the PDF</a><a class="wc-b wc-b2" href="https://www.etsy.com/listing/4636423810" target="_blank" rel="noopener">Order it printed</a><a class="wc-s" href="https://www.etsy.com/listing/4632871407" target="_blank" rel="noopener">Or get all three charts in the bundle</a></p></div></aside><div id="wc-bar" class="wc-bar" hidden><div class="wc-bar-in"><span class="wc-bar-t"><span class="wc-bar-k">Printable or printed: </span><b>Voltage Drop Chart, 11×17</b></span><a class="wc-bar-b" href="https://www.etsy.com/listing/4632876882" target="_blank" rel="noopener">Get the PDF</a><a class="wc-bar-p" href="https://www.etsy.com/listing/4636423810" target="_blank" rel="noopener"><span class="wc-bar-pl">Order it printed</span><span class="wc-bar-ps">Printed poster →</span></a><button class="wc-bar-x" type="button" aria-label="Close">&times;</button></div></div><script>(function(){var b=document.getElementById('wc-bar'),k=document.querySelector('.wc-cta');if(!b||!k)return;try{if(sessionStorage.getItem('wcBarClosed'))return}catch(e){}var h=document.querySelector('header'),s=false,v=false;function u(){b.hidden=!(s&&!v)}function p(){b.style.top=(h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0)+'px'}p();window.addEventListener('resize',p);window.addEventListener('scroll',p,{passive:true});b.querySelector('.wc-bar-x').addEventListener('click',function(){b.parentNode.removeChild(b);try{sessionStorage.setItem('wcBarClosed','1')}catch(e){}});function o(){if(!s&&window.scrollY>window.innerHeight*0.6){s=true;u()}}window.addEventListener('scroll',o,{passive:true});o();if('IntersectionObserver' in window)new IntersectionObserver(function(e){v=e[0].isIntersecting;u()}).observe(k)})();</script></div><!-- /printable-cta -->
+<footer class="bg-gray-900 text-gray-400 mt-16">
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+        <h3 class="text-white font-bold mb-3">WireSizing</h3>
+        <p class="text-sm">Free wire gauge reference and sizing calculator. Data calculated from AWG formulas and NEC/IEC standards.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3 text-sm">Reference</h4>
+        <a href="/awg/" class="block text-sm mb-2 hover:text-white">AWG Wire Chart</a>
+        <a href="/metric/" class="block text-sm mb-2 hover:text-white">Metric Wire Sizes</a>
+        <a href="/ampacity/" class="block text-sm mb-2 hover:text-white">Ampacity Tables</a>
+        <a href="/ampacity/derating/" class="block text-sm mb-2 hover:text-white">Derating Factors</a>
+        <a href="/nec/" class="block text-sm mb-2 hover:text-white">NEC Table Reference</a>
+        <a href="/wire-types/" class="block text-sm mb-2 hover:text-white">Wire Types</a>
+        <a href="/materials/" class="block text-sm mb-2 hover:text-white">Wire Materials</a>
+        <a href="/grounding/" class="block text-sm mb-2 hover:text-white">Grounding</a>
+        <a href="/wire-color-code/" class="block text-sm mb-2 hover:text-white">Wire Color Code</a>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3 text-sm">Tools</h4>
+        <a href="/calculator/" class="block text-sm mb-2 hover:text-white">Wire Size Calculator</a>
+        <a href="/voltage-drop-calculator/" class="block text-sm mb-2 hover:text-white">Voltage Drop Calculator</a>
+        <a href="/conduit-fill/calculator/" class="block text-sm mb-2 hover:text-white">Conduit Fill Calculator</a>
+        <a href="/conduit-fill/" class="block text-sm mb-2 hover:text-white">Conduit Fill Charts</a>
+        <a href="/convert/awg-to-mm2/" class="block text-sm mb-2 hover:text-white">AWG to mm² Converter</a>
+        <a href="/what-size/" class="block text-sm mb-2 hover:text-white">Wire Size by Amps</a>
+        <a href="/breaker-size/" class="block text-sm mb-2 hover:text-white">Breaker Size Charts</a>
+        <a href="/motor-fla/" class="block text-sm mb-2 hover:text-white">Motor FLA Tables</a>
+        <a href="/box-fill/" class="block text-sm mb-2 hover:text-white">Box Fill Calculator</a>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3 text-sm">About</h4>
+        <a href="/about/" class="block text-sm mb-2 hover:text-white">About &amp; Sources</a>
+        <a href="/privacy/" class="block text-sm mb-2 hover:text-white">Privacy Policy</a>
+        <!--email_off--><a href="mailto:info@wiresizing.com" class="block text-sm mb-2 hover:text-white">Contact Us</a><!--/email_off-->
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 text-sm text-center">
+      <p>&copy; 2026 WireSizing.com &mdash; Wire Gauge Reference &amp; Calculator</p>
+      <p class="mt-1 text-xs text-gray-400">Data calculated from ASTM B258 (AWG), NEC Table 310.16 (ampacity), and IEC 60228 (metric). For reference only &mdash; always consult a licensed electrician for actual installations.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

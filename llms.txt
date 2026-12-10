@@ -80,7 +80,8 @@
 
 ## Calculator
 - [Wire Size Calculator](https://wiresizing.com/calculator/): Enter amps, voltage, distance, material, phase — get recommended wire gauge with voltage drop calculation
-- [Conduit Fill Calculator](https://wiresizing.com/conduit-fill/calculator/): Enter conduit type, size, and conductors — get NEC fill percentage and pass/fail
+- [Voltage Drop Calculator](https://wiresizing.com/voltage-drop-calculator/): Enter wire size (18 AWG to 1000 kcmil), length, load (amps or watts) and voltage — get drop in volts and percent, voltage at the load, max run at 3%, and the drop for every wire size
+- [Conduit Fill Calculator](https://wiresizing.com/conduit-fill/calculator/): Enter conduit type (EMT, PVC 40/80, RMC, IMC, ENT, FMC, LFMC), size, and conductors — get NEC fill percentage and pass/fail
 
 ## Key Formulas
 - AWG diameter: d(n) = 0.005 × 92^((36-n)/39) inches
