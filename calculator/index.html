@@ -487,6 +487,7 @@ function calculateWire() {
         <h4 class="text-white font-semibold mb-3 text-sm">About</h4>
         <a href="/about/" class="block text-sm mb-2 hover:text-white">About &amp; Sources</a>
         <a href="/privacy/" class="block text-sm mb-2 hover:text-white">Privacy Policy</a>
+        <a href="#" class="block text-sm mb-2 hover:text-white" data-consent-settings data-gdpr-only hidden>Privacy &amp; cookie settings</a>
         <!--email_off--><a href="mailto:info@wiresizing.com" class="block text-sm mb-2 hover:text-white">Contact Us</a><!--/email_off-->
       </div>
     </div>
@@ -496,5 +497,6 @@ function calculateWire() {
     </div>
   </div>
 </footer>
+<script>(function(){var q=document.querySelectorAll('[data-consent-settings]');if(!q.length)return;function open(e){e.preventDefault();window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push({'CONSENT_API_READY':function(){googlefc.showRevocationMessage()}});}q.forEach(function(a){a.addEventListener('click',open)});var n=0;(function ping(){if(typeof window.__tcfapi==='function'){__tcfapi('ping',2,function(d){if(d&&d.gdprApplies)document.querySelectorAll('[data-gdpr-only]').forEach(function(a){a.hidden=false})});}else if(n++<20)setTimeout(ping,500);})();})();</script>
 </body>
 </html>

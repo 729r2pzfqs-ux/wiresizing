@@ -109,7 +109,7 @@
 
 <div class="max-w-3xl mx-auto px-4 py-8">
   <h1 class="text-3xl font-bold text-gray-900 mb-2">Privacy Policy</h1>
-  <p class="text-sm text-gray-500 mb-6">Last updated: September 30, 2026</p>
+  <p class="text-sm text-gray-500 mb-6">Last updated: December 16, 2026</p>
 
   <div class="prose max-w-none text-gray-700">
     <p class="mb-4">WireSizing.com ("we", "us") is a free reference website. This policy explains what information is collected when you visit the site and how it is used.</p>
@@ -122,7 +122,7 @@
     <p class="mb-4">Google Analytics may set cookies or use similar identifiers to distinguish visitors. You can learn more in <a href="https://policies.google.com/privacy" class="text-blue-600 hover:underline" rel="noopener">Google's Privacy Policy</a>, and you can opt out of Google Analytics with the <a href="https://tools.google.com/dlpage/gaoptout" class="text-blue-600 hover:underline" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</p>
 
     <h2 class="text-xl font-bold text-gray-900 mt-8 mb-3">Cookies</h2>
-    <p class="mb-4">Apart from the analytics and advertising cookies described on this page, this site does not set its own cookies. You can block or delete cookies at any time through your browser settings; the site will continue to work normally.</p>
+    <p class="mb-4">Apart from the analytics, advertising and consent cookies described on this page, this site does not set its own cookies. You can block or delete cookies at any time through your browser settings; the site will continue to work normally.</p>
 
     <h2 class="text-xl font-bold text-gray-900 mt-8 mb-3">Third-Party Services</h2>
     <p class="mb-4">Pages load fonts from Google Fonts. When your browser requests these files, Google receives your IP address as part of the standard request.</p>
@@ -132,7 +132,10 @@
     <p class="mb-4">Some pages link to printable versions of our charts, sold as PDF downloads in our Etsy shop, WorkshopCharts. The links carry no tracking parameters. Following one takes you to etsy.com, where Etsy's own privacy policy and cookies apply, and any purchase is handled entirely by Etsy: we never see your payment details.</p>
 
     <h2 class="text-xl font-bold text-gray-900 mt-8 mb-3">Advertising</h2>
-    <p class="mb-4">This site uses Google AdSense to show ads, which keeps the reference free. Google and its partners may use cookies or similar technologies to show ads and measure them, subject to <a href="https://policies.google.com/technologies/ads" class="text-blue-600 hover:underline" rel="noopener">Google's advertising policies</a>. Visitors in the European Economic Area, the UK and Switzerland are asked for consent before advertising or analytics cookies are used, and can change their choice at any time through the privacy link the consent message leaves on the page. You can also manage personalised ads at <a href="https://adssettings.google.com" class="text-blue-600 hover:underline" rel="noopener">Google Ad Settings</a>.</p>
+    <p class="mb-4">This site uses Google AdSense to show ads, which keeps the reference free. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet. Ads may be personalised or non-personalised, depending on your choices and where you live. See <a href="https://policies.google.com/technologies/partner-sites" class="text-blue-600 hover:underline" rel="noopener">how Google uses information from sites that use its services</a> and <a href="https://policies.google.com/technologies/ads" class="text-blue-600 hover:underline" rel="noopener">how Google uses cookies in advertising</a>.</p>
+    <p class="mb-4">You can opt out of personalised advertising at <a href="https://adssettings.google.com" class="text-blue-600 hover:underline" rel="noopener">Google Ad Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://optout.aboutads.info/" class="text-blue-600 hover:underline" rel="noopener">aboutads.info</a> or, in Europe, <a href="https://www.youronlinechoices.eu/" class="text-blue-600 hover:underline" rel="noopener">youronlinechoices.eu</a>.</p>
+    <p class="mb-4">Visitors in the European Economic Area, the UK and Switzerland see a consent message from Google, a certified consent management platform under the IAB Transparency and Consent Framework. Advertising and analytics cookies are not used until you choose, and Google Analytics and AdSense respect that choice through Google Consent Mode. You can change or withdraw your choice at any time with the <a href="#" class="text-blue-600 hover:underline" data-consent-settings>privacy and cookie settings</a> link, which is also in the footer of every page.</p>
+    <p class="mb-4">Residents of some US states, such as California, have the right to opt out of the sale or sharing of personal information for targeted advertising. Where this applies, Google shows an opt-out message, and you can also use the Google Ad Settings link above.</p>
 
     <h2 class="text-xl font-bold text-gray-900 mt-8 mb-3">Data Retention</h2>
     <p class="mb-4">We retain aggregated analytics data for up to 14 months, after which it is automatically deleted by Google Analytics.</p>
@@ -183,6 +186,7 @@
         <h4 class="text-white font-semibold mb-3 text-sm">About</h4>
         <a href="/about/" class="block text-sm mb-2 hover:text-white">About &amp; Sources</a>
         <a href="/privacy/" class="block text-sm mb-2 hover:text-white">Privacy Policy</a>
+        <a href="#" class="block text-sm mb-2 hover:text-white" data-consent-settings data-gdpr-only hidden>Privacy &amp; cookie settings</a>
         <!--email_off--><a href="mailto:info@wiresizing.com" class="block text-sm mb-2 hover:text-white">Contact Us</a><!--/email_off-->
       </div>
     </div>
@@ -192,5 +196,6 @@
     </div>
   </div>
 </footer>
+<script>(function(){var q=document.querySelectorAll('[data-consent-settings]');if(!q.length)return;function open(e){e.preventDefault();window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push({'CONSENT_API_READY':function(){googlefc.showRevocationMessage()}});}q.forEach(function(a){a.addEventListener('click',open)});var n=0;(function ping(){if(typeof window.__tcfapi==='function'){__tcfapi('ping',2,function(d){if(d&&d.gdprApplies)document.querySelectorAll('[data-gdpr-only]').forEach(function(a){a.hidden=false})});}else if(n++<20)setTimeout(ping,500);})();})();</script>
 </body>
 </html>
