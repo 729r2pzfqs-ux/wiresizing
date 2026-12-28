@@ -55,8 +55,8 @@
 - [Voltage Drop Formula](https://wiresizing.com/voltage-drop-formula/): VD = 2 × I × R × L ÷ 1000 single phase, 1.732 × for three phase, with four worked examples and rearrangements
 
 ## Distance & Voltage Drop
-- [Distance Charts](https://wiresizing.com/distance/): 60 pages
-- Combinations of 10 common gauges × 6 distances (25, 50, 75, 100, 150, 200 ft)
+- [Distance Charts](https://wiresizing.com/distance/): 10 pages, one per gauge (14 AWG to 4/0)
+- Each covers 25 to 300 ft at 120V and 240V, the longest run within 3%, and when to upsize
 - Voltage drop at 120V and 240V for loads across each gauge’s range, using NEC Chapter 9 Table 8 resistance at 75°C, plus maximum run length for 3% drop
 
 ## Conversions
