@@ -33,3 +33,5 @@
 .wc-bar a.wc-bar-p:hover{background:rgba(255,255,255,.12);color:#fff}
 .wc-bar-ps{display:none}
 @media (max-width:540px){.wc-bar-pl{display:none}.wc-bar-ps{display:inline}.wc-bar a.wc-bar-p{padding:.4rem .1rem;box-shadow:none;text-decoration:underline}.wc-bar-in{gap:.5rem}.wc-bar-in:has(.wc-bar-p) .wc-bar-t{display:none}.wc-bar-in:has(.wc-bar-p) .wc-bar-b{margin-left:auto}}
+/* keep Auto ads out of the Etsy box and bar */
+.wc-cta .google-auto-placed,.wc-cta ins.adsbygoogle,.wc-bar .google-auto-placed{display:none!important}
